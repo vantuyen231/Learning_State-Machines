@@ -6,5 +6,6 @@ namespace StateMachines
     {
         IDLE,
         WALK,
+        JUMP,
     }
 }

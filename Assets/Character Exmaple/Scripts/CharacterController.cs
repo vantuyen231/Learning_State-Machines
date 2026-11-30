@@ -9,6 +9,7 @@ namespace StateMachines.CharacterExample
         [field: SerializeField] public CharacterMovement Movement { get; private set; }
         [field: SerializeField] public Animator Animator { get; private set; }
         [field: SerializeField] public StateMachine StateMachine { get; private set; }
+        [SerializeField] private bool showRayLine;
 
         private void Awake()
         {
@@ -17,6 +18,7 @@ namespace StateMachines.CharacterExample
 
             StateMachine.AddState(CharacterStates.IDLE.ToString(), new IdleState(this));
             StateMachine.AddState(CharacterStates.WALK.ToString(), new WalkState(this));
+            StateMachine.AddState(CharacterStates.JUMP.ToString(), new JumpState(this));
         }
 
         private void Start()
@@ -31,6 +33,7 @@ namespace StateMachines.CharacterExample
         private void Update()
         {
             ActionReader.OnUpdate();
+            Movement.OnUpdate();
             StateMachine.Update();
             //if (ActionReader.MoveAction.x == 0)
             //{
@@ -46,6 +49,12 @@ namespace StateMachines.CharacterExample
         private void OnDisable()
         {
             ActionReader.OnDisable();
+        }
+
+        private void OnDrawGizmos()
+        {
+            if(!showRayLine) return;
+            Movement.DrawRay();
         }
     }
 }

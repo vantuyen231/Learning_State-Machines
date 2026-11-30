@@ -7,16 +7,28 @@ namespace StateMachines.CharacterExample
     public class CharacterMovement
     {
         [field: SerializeField] public float walkSpeed { get; private set; }
+        [field: SerializeField] public float jumpSpeed { get; private set; }
         [field: SerializeField] public Rigidbody2D Rigidbody { get; private set; }
         [field: SerializeField] public bool isFlip = false;
+        [field: SerializeField] protected bool isGround { get; private set; }
+        [SerializeField] protected float distanseGround;
+        [SerializeField] protected LayerMask whatIsGround;
 
         public CharacterMovement(CharacterProperties characterProperties, Rigidbody2D rigidbody)
         {
             walkSpeed = characterProperties.walkSpeed;
+            jumpSpeed = characterProperties.jumpSpeed;
+            distanseGround = characterProperties.distanseGround;
+            whatIsGround = characterProperties.whatIsGround;
             Rigidbody = rigidbody;
         }
 
         #region Code Lucas
+        public void OnUpdate()
+        {
+            isGround = Physics2D.Raycast(Rigidbody.transform.position, Vector2.down, distanseGround, whatIsGround);
+        }
+
         public void SetVelocity(float x, float y)
         {
             if(x > 0) Rigidbody.transform.localScale = new Vector3(1,1,1);
@@ -24,13 +36,19 @@ namespace StateMachines.CharacterExample
             Rigidbody.linearVelocity = new Vector2(x, y);
         }
 
-        public void SetVelocity(float? x, float? y = null)
+        public void SetVelocity(float? x = null, float? y = null)
         {
             Vector2 currentVelocity = Rigidbody.linearVelocity;
             float newX = x ?? currentVelocity.x;
             float newY = y ?? currentVelocity.y;
 
             this.SetVelocity(newX, newY);
+        }
+
+        public void DrawRay()
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawLine(Rigidbody.transform.position, Rigidbody.transform.position + new Vector3(0, -distanseGround));
         }
         #endregion
 

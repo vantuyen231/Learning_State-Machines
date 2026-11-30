@@ -12,4 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8bbf605d4b48bd4885d4a5552cd2fd7, type: 3}
   m_Name: CharacterProperties
   m_EditorClassIdentifier: Assembly-CSharp::StateMachines.CharacterProperties
-  walkSpeed: 0
+  whatIsGround:
+    serializedVersion: 2
+    m_Bits: 64
+  distanseGround: 0.93
+  walkSpeed: 2.1
+  jumpSpeed: 6

@@ -27,6 +27,12 @@ namespace StateMachines.CharacterExample
                 StateMachine.ChangeState(CharacterStates.WALK.ToString());
                 return;
             }
+
+            if (_owner.ActionReader.JumpAction)
+            {
+                StateMachine.ChangeState(CharacterStates.JUMP.ToString());
+                return;
+            }
         }
 
         public void Exit()
