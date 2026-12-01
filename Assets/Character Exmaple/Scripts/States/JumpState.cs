@@ -20,7 +20,11 @@ namespace StateMachines.CharacterExample
 
         public void Execute()
         {
-
+            if (_owner.Movement.Velocity.y <= 0)
+            {
+                StateMachine.ChangeState(CharacterStates.FALL.ToString());
+                return;
+            }
         }
 
         public void Exit()

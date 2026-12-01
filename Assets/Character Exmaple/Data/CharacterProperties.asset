@@ -18,3 +18,4 @@ MonoBehaviour:
   distanseGround: 0.93
   walkSpeed: 2.1
   jumpSpeed: 6
+  crouchSpeed: 1.5

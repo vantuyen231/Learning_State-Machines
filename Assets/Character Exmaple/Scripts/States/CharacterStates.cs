@@ -7,5 +7,7 @@ namespace StateMachines
         IDLE,
         WALK,
         JUMP,
+        FALL,
+        CROUCH,
     }
 }

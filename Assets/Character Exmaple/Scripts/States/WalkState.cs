@@ -21,11 +21,24 @@ namespace StateMachines.CharacterExample
 
         public void Execute()
         {
+            if (!_owner.Movement.isGround)
+            {
+                StateMachine.ChangeState(CharacterStates.FALL.ToString());
+                return;
+            }
+
             if (_owner.ActionReader.MoveAction.x == 0)
             {
                 StateMachine.ChangeState(CharacterStates.IDLE.ToString());
                 return;
             }
+
+            if (_owner.ActionReader.MoveAction.y < 0)
+            {
+                StateMachine.ChangeState(CharacterStates.CROUCH.ToString());
+                return;
+            }
+
 
             if (_owner.ActionReader.JumpAction)
             {

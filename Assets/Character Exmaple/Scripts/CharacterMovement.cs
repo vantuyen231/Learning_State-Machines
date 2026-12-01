@@ -8,9 +8,11 @@ namespace StateMachines.CharacterExample
     {
         [field: SerializeField] public float walkSpeed { get; private set; }
         [field: SerializeField] public float jumpSpeed { get; private set; }
+        [field: SerializeField] public float crouchSpeed { get; private set; }
         [field: SerializeField] public Rigidbody2D Rigidbody { get; private set; }
         [field: SerializeField] public bool isFlip = false;
-        [field: SerializeField] protected bool isGround { get; private set; }
+        [field: SerializeField] public bool isGround { get; private set; }
+        [field: SerializeField] public Vector2 Velocity { get; private set; }
         [SerializeField] protected float distanseGround;
         [SerializeField] protected LayerMask whatIsGround;
 
@@ -18,6 +20,7 @@ namespace StateMachines.CharacterExample
         {
             walkSpeed = characterProperties.walkSpeed;
             jumpSpeed = characterProperties.jumpSpeed;
+            crouchSpeed = characterProperties.crouchSpeed;
             distanseGround = characterProperties.distanseGround;
             whatIsGround = characterProperties.whatIsGround;
             Rigidbody = rigidbody;
@@ -27,6 +30,7 @@ namespace StateMachines.CharacterExample
         public void OnUpdate()
         {
             isGround = Physics2D.Raycast(Rigidbody.transform.position, Vector2.down, distanseGround, whatIsGround);
+            Velocity = Rigidbody.linearVelocity;
         }
 
         public void SetVelocity(float x, float y)

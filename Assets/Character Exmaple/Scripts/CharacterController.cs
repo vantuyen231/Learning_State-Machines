@@ -19,6 +19,8 @@ namespace StateMachines.CharacterExample
             StateMachine.AddState(CharacterStates.IDLE.ToString(), new IdleState(this));
             StateMachine.AddState(CharacterStates.WALK.ToString(), new WalkState(this));
             StateMachine.AddState(CharacterStates.JUMP.ToString(), new JumpState(this));
+            StateMachine.AddState(CharacterStates.FALL.ToString(), new FallState(this));
+            StateMachine.AddState(CharacterStates.CROUCH.ToString(), new CrouchState(this));
         }
 
         private void Start()

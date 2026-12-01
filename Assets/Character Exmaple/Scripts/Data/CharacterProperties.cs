@@ -10,5 +10,6 @@ namespace StateMachines
         [Header("Movement Data")]
         public float walkSpeed;
         public float jumpSpeed;
+        public float crouchSpeed;
     }
 }
