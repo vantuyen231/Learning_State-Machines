@@ -19,3 +19,4 @@ MonoBehaviour:
   walkSpeed: 2.1
   jumpSpeed: 6
   crouchSpeed: 1.5
+  rollSpeed: 6

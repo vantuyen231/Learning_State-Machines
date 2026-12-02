@@ -7,6 +7,7 @@ namespace StateMachines.CharacterExample
         [field: SerializeField] public CharacterProperties characterProperties { get; private set; }
         [field: SerializeField] public CharacterActionReader ActionReader { get; private set; }
         [field: SerializeField] public CharacterMovement Movement { get; private set; }
+        [field: SerializeField] public CharacterSensor Sensor { get; private set; }
         [field: SerializeField] public Animator Animator { get; private set; }
         [field: SerializeField] public StateMachine StateMachine { get; private set; }
         [SerializeField] private bool showRayLine;
@@ -14,6 +15,7 @@ namespace StateMachines.CharacterExample
         private void Awake()
         {
             Movement = new CharacterMovement(characterProperties, GetComponent<Rigidbody2D>());
+            Sensor = new CharacterSensor(this);
             StateMachine = new StateMachine();
 
             StateMachine.AddState(CharacterStates.IDLE.ToString(), new IdleState(this));
@@ -21,6 +23,7 @@ namespace StateMachines.CharacterExample
             StateMachine.AddState(CharacterStates.JUMP.ToString(), new JumpState(this));
             StateMachine.AddState(CharacterStates.FALL.ToString(), new FallState(this));
             StateMachine.AddState(CharacterStates.CROUCH.ToString(), new CrouchState(this));
+            StateMachine.AddState(CharacterStates.ROLL.ToString(), new RollState(this));
         }
 
         private void Start()

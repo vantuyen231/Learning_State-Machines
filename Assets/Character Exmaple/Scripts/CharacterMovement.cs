@@ -1,29 +1,34 @@
 using System;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace StateMachines.CharacterExample
 {
     [Serializable]
     public class CharacterMovement
     {
-        [field: SerializeField] public float walkSpeed { get; private set; }
-        [field: SerializeField] public float jumpSpeed { get; private set; }
-        [field: SerializeField] public float crouchSpeed { get; private set; }
-        [field: SerializeField] public Rigidbody2D Rigidbody { get; private set; }
+        [field: SerializeField] public float walkSpeed          { get; private set; }
+        [field: SerializeField] public float jumpSpeed          { get; private set; }
+        [field: SerializeField] public float crouchSpeed        { get; private set; }
+        [field: SerializeField] public float rollSpeed          { get; private set; }
+        [field: SerializeField] public Rigidbody2D Rigidbody    { get; private set; }
+        [SerializeField] private CapsuleCollider2D capsuleCollider;
         [field: SerializeField] public bool isFlip = false;
-        [field: SerializeField] public bool isGround { get; private set; }
-        [field: SerializeField] public Vector2 Velocity { get; private set; }
+        [field: SerializeField] public bool isGround            { get; private set; }
+        [field: SerializeField] public Vector2 Velocity         { get; private set; }
         [SerializeField] protected float distanseGround;
         [SerializeField] protected LayerMask whatIsGround;
 
         public CharacterMovement(CharacterProperties characterProperties, Rigidbody2D rigidbody)
         {
-            walkSpeed = characterProperties.walkSpeed;
-            jumpSpeed = characterProperties.jumpSpeed;
-            crouchSpeed = characterProperties.crouchSpeed;
-            distanseGround = characterProperties.distanseGround;
-            whatIsGround = characterProperties.whatIsGround;
-            Rigidbody = rigidbody;
+            walkSpeed       = characterProperties.walkSpeed;
+            jumpSpeed       = characterProperties.jumpSpeed;
+            crouchSpeed     = characterProperties.crouchSpeed;
+            rollSpeed       = characterProperties.rollSpeed;
+            distanseGround  = characterProperties.distanseGround;
+            whatIsGround    = characterProperties.whatIsGround;
+            Rigidbody       = rigidbody;
+            capsuleCollider = Rigidbody.GetComponent<CapsuleCollider2D>();
         }
 
         #region Code Lucas
@@ -49,6 +54,19 @@ namespace StateMachines.CharacterExample
             this.SetVelocity(newX, newY);
         }
 
+        public void SetCrouch(bool isCrouch)
+        {
+            if (isCrouch)
+            {
+                capsuleCollider.offset = new Vector2(0, -0.3f);
+                capsuleCollider.size = new Vector2(0.6f, 1.1f);
+            }
+            else
+            {
+                capsuleCollider.offset = new Vector2( 0, 0);
+                capsuleCollider.size = new Vector2( 0.6f, 1.8f);
+            }
+        }
         public void DrawRay()
         {
             Gizmos.color = Color.red;

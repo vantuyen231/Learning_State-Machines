@@ -10,7 +10,6 @@ namespace StateMachines.CharacterExample
 
         public IdleState(CharacterController owner)
         {
-            // _owner = owner;
             _owner = owner;
         }
 

@@ -11,5 +11,6 @@ namespace StateMachines
         public float walkSpeed;
         public float jumpSpeed;
         public float crouchSpeed;
+        public float rollSpeed;
     }
 }

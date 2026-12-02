@@ -15,6 +15,8 @@ namespace StateMachines.CharacterExample
         public void Enter()
         {
             _owner.Animator.Play("Crouch.Crouch Idle");
+            _owner.Movement.SetCrouch(true);
+            _owner.Movement.SetVelocity(x: 0);
         }
 
         public void Execute()
@@ -38,6 +40,13 @@ namespace StateMachines.CharacterExample
                 StateMachine.ChangeState(CharacterStates.WALK.ToString());
                 return;
             }
+
+            if (_owner.ActionReader.RollAction &&
+                _owner.Movement.Velocity.x != 0)
+            {
+                StateMachine.ChangeState(CharacterStates.ROLL.ToString());
+                return;
+            }
            
             if (_owner.ActionReader.MoveAction.x != 0)
             {
@@ -51,7 +60,7 @@ namespace StateMachines.CharacterExample
 
         public void Exit()
         {
-
+            _owner.Movement.SetCrouch(false);
         }
     }
 }
