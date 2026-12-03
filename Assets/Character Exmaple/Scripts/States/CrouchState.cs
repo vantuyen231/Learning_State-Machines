@@ -28,14 +28,16 @@ namespace StateMachines.CharacterExample
             }
 
             if (_owner.ActionReader.MoveAction.y >= 0 &&
-                _owner.ActionReader.MoveAction.x == 0)
+                _owner.ActionReader.MoveAction.x == 0 &&
+                !_owner.Sensor.SensorData.HaveHeadObstacle)
             {
                 StateMachine.ChangeState(CharacterStates.IDLE.ToString());
                 return;
             }
 
             if (_owner.ActionReader.MoveAction.y >= 0 &&
-                _owner.ActionReader.MoveAction.x != 0)
+                _owner.ActionReader.MoveAction.x != 0 &&
+                !_owner.Sensor.SensorData.HaveHeadObstacle)
             {
                 StateMachine.ChangeState(CharacterStates.WALK.ToString());
                 return;

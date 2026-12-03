@@ -39,10 +39,15 @@ namespace StateMachines.CharacterExample
                 return;
             }
 
-
             if (_owner.ActionReader.JumpAction)
             {
                 StateMachine.ChangeState(CharacterStates.JUMP.ToString());
+                return;
+            }
+
+            if (_owner.ActionReader.RunAction)
+            {
+                StateMachine.ChangeState(CharacterStates.RUN.ToString());
                 return;
             }
             _owner.Movement.SetVelocity(x : _owner.characterProperties.walkSpeed * _owner.ActionReader.MoveAction.x);

@@ -10,5 +10,6 @@ namespace StateMachines
         FALL,
         CROUCH,
         ROLL,
+        RUN,
     }
 }

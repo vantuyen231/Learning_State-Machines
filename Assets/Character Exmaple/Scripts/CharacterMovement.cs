@@ -1,22 +1,33 @@
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 
 namespace StateMachines.CharacterExample
 {
     [Serializable]
     public class CharacterMovement
     {
+        [Header("Information Speed")]
         [field: SerializeField] public float walkSpeed          { get; private set; }
         [field: SerializeField] public float jumpSpeed          { get; private set; }
         [field: SerializeField] public float crouchSpeed        { get; private set; }
         [field: SerializeField] public float rollSpeed          { get; private set; }
+        [field: SerializeField] public float runSpeed           { get; private set; }
+
+        [Header("Information Physic Char")]
+        [field: SerializeField] public Vector2 Velocity { get; private set; }
         [field: SerializeField] public Rigidbody2D Rigidbody    { get; private set; }
         [SerializeField] private CapsuleCollider2D capsuleCollider;
+        [field: SerializeField] public float facingDirection { get; private set; }
+
+        [Header("Information Bool")]
         [field: SerializeField] public bool isFlip = false;
         [field: SerializeField] public bool isGround            { get; private set; }
-        [field: SerializeField] public Vector2 Velocity         { get; private set; }
+
+        [Header("Information Distanse")]
         [SerializeField] protected float distanseGround;
+        [SerializeField] protected float pushPullRayLength;
         [SerializeField] protected LayerMask whatIsGround;
 
         public CharacterMovement(CharacterProperties characterProperties, Rigidbody2D rigidbody)
@@ -25,9 +36,12 @@ namespace StateMachines.CharacterExample
             jumpSpeed       = characterProperties.jumpSpeed;
             crouchSpeed     = characterProperties.crouchSpeed;
             rollSpeed       = characterProperties.rollSpeed;
+            runSpeed        = characterProperties.runSpeed;
             distanseGround  = characterProperties.distanseGround;
+            pushPullRayLength = characterProperties.pushPullRayLength;
             whatIsGround    = characterProperties.whatIsGround;
             Rigidbody       = rigidbody;
+            facingDirection = 1;
             capsuleCollider = Rigidbody.GetComponent<CapsuleCollider2D>();
         }
 
@@ -40,8 +54,16 @@ namespace StateMachines.CharacterExample
 
         public void SetVelocity(float x, float y)
         {
-            if(x > 0) Rigidbody.transform.localScale = new Vector3(1,1,1);
-            else if (x < 0) Rigidbody.transform.localScale = new Vector3(-1,1,1);
+            if (x > 0)
+            {
+                Rigidbody.transform.localScale = new Vector3(1, 1, 1);
+                facingDirection = 1;
+            }
+            else if (x < 0)
+            {
+                Rigidbody.transform.localScale = new Vector3(-1, 1, 1);
+                facingDirection = -1;
+            }
             Rigidbody.linearVelocity = new Vector2(x, y);
         }
 

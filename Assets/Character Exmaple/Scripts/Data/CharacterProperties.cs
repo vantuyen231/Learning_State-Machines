@@ -6,11 +6,16 @@ namespace StateMachines
     public class CharacterProperties : ScriptableObject
     {
         public LayerMask whatIsGround;
-        public float distanseGround;
+
         [Header("Movement Data")]
         public float walkSpeed;
         public float jumpSpeed;
         public float crouchSpeed;
         public float rollSpeed;
+        public float runSpeed;
+
+        [Header("Sensor Data")]
+        public float distanseGround;
+        public float pushPullRayLength;
     }
 }

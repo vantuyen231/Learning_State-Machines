@@ -24,6 +24,7 @@ namespace StateMachines.CharacterExample
             StateMachine.AddState(CharacterStates.FALL.ToString(), new FallState(this));
             StateMachine.AddState(CharacterStates.CROUCH.ToString(), new CrouchState(this));
             StateMachine.AddState(CharacterStates.ROLL.ToString(), new RollState(this));
+            StateMachine.AddState(CharacterStates.RUN.ToString(), new RunState(this));
         }
 
         private void Start()
@@ -39,6 +40,7 @@ namespace StateMachines.CharacterExample
         {
             ActionReader.OnUpdate();
             Movement.OnUpdate();
+            Sensor.OnUpdate();
             StateMachine.Update();
             //if (ActionReader.MoveAction.x == 0)
             //{
@@ -60,6 +62,7 @@ namespace StateMachines.CharacterExample
         {
             if(!showRayLine) return;
             Movement.DrawRay();
+            Sensor.DebugRay();
         }
     }
 }

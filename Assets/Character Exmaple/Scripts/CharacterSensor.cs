@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace StateMachines.CharacterExample
@@ -6,17 +7,55 @@ namespace StateMachines.CharacterExample
     [Serializable]
     public class SensorData
     {
-        [SerializeField] public bool isCrouchSensor;
+        [SerializeField] public bool HaveHeadObstacle;
+        [SerializeField] public RaycastHit2D PushPullHit;
+        [SerializeField] public bool HavePushPull;
     }
 
     [Serializable]
     public class CharacterSensor
     {
-        CharacterController _owner;
+        [field: SerializeField] public CharacterController Ower { get; private set; }
+        [field: SerializeField] public SensorData SensorData { get; private set; }
+        [SerializeField] public CrouchSensor _crouchSensor;
+        [SerializeField] private float pushPullRayLength;
+        [SerializeField] private LayerMask obstacles;
+        public void OnUpdate()
+        {
+            SensorData.PushPullHit = Physics2D.Raycast(Ower.transform.position, Ower.Movement.facingDirection * Vector2.right, pushPullRayLength, obstacles);
+            if (SensorData.PushPullHit.collider != null)
+            {
+                SensorData.HavePushPull = true;
+            }else
+            {
+                SensorData.HavePushPull = false;
+            }
+        }
+
         public CharacterSensor(CharacterController owner)
         {
-            _owner = owner;
-            
+            Ower = owner;
+            SensorData = new SensorData();
+            _crouchSensor = Ower.GetComponentInChildren<CrouchSensor>();
+            pushPullRayLength = Ower.characterProperties.pushPullRayLength;
+            obstacles = Ower.characterProperties.whatIsGround;
+
+            _crouchSensor.OnCrouchSensorChanged += UpdateCrouchSensor;
+        }
+
+        private void UpdateCrouchSensor(List<GameObject> _obstacles)
+        {
+            SensorData.HaveHeadObstacle = _obstacles.Count == 0 ? false: true;
+        }
+
+        public void DebugRay()
+        {
+            if (!Application.isPlaying)
+            {
+                return;
+            }
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawLine(Ower.transform.position, Ower.transform.position + new Vector3(Ower.Movement.facingDirection * pushPullRayLength, 0f, 0f));
         }
     }
 }
