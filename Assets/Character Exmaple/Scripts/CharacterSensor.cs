@@ -1,3 +1,4 @@
+using StateMachines.Obstacles;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -46,6 +47,26 @@ namespace StateMachines.CharacterExample
         private void UpdateCrouchSensor(List<GameObject> _obstacles)
         {
             SensorData.HaveHeadObstacle = _obstacles.Count == 0 ? false: true;
+        }
+
+        public IPushable GetPushable()
+        {
+            //my code
+            //if (SensorData.PushPullHit.collider != null)
+            //{
+            //    IPushable iPushable = SensorData.PushPullHit.collider.GetComponent<IPushable>();
+            //    if(iPushable ==  null)return null;
+            //    return iPushable;
+            //}
+            //return null;
+
+            //lucas
+            IPushable pushableFound = null;
+            if (SensorData.PushPullHit)
+            {
+                SensorData.PushPullHit.collider.TryGetComponent(out pushableFound);
+            }
+            return pushableFound;
         }
 
         public void DebugRay()

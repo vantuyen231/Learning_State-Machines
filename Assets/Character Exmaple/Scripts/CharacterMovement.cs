@@ -14,12 +14,14 @@ namespace StateMachines.CharacterExample
         [field: SerializeField] public float crouchSpeed        { get; private set; }
         [field: SerializeField] public float rollSpeed          { get; private set; }
         [field: SerializeField] public float runSpeed           { get; private set; }
+        [field: SerializeField] public float pushSpeed { get; private set; }
 
         [Header("Information Physic Char")]
         [field: SerializeField] public Vector2 Velocity { get; private set; }
         [field: SerializeField] public Rigidbody2D Rigidbody    { get; private set; }
         [SerializeField] private CapsuleCollider2D capsuleCollider;
         [field: SerializeField] public float facingDirection { get; private set; }
+        [field: SerializeField] public GameObject _handCollider { get; private set; }
 
         [Header("Information Bool")]
         [field: SerializeField] public bool isFlip = false;
@@ -30,19 +32,21 @@ namespace StateMachines.CharacterExample
         [SerializeField] protected float pushPullRayLength;
         [SerializeField] protected LayerMask whatIsGround;
 
-        public CharacterMovement(CharacterProperties characterProperties, Rigidbody2D rigidbody)
+        public CharacterMovement(CharacterProperties characterProperties, Rigidbody2D rigidbody, GameObject handCollider)
         {
             walkSpeed       = characterProperties.walkSpeed;
             jumpSpeed       = characterProperties.jumpSpeed;
             crouchSpeed     = characterProperties.crouchSpeed;
             rollSpeed       = characterProperties.rollSpeed;
             runSpeed        = characterProperties.runSpeed;
+            pushSpeed       = characterProperties.pushSpeed;
             distanseGround  = characterProperties.distanseGround;
             pushPullRayLength = characterProperties.pushPullRayLength;
             whatIsGround    = characterProperties.whatIsGround;
             Rigidbody       = rigidbody;
             facingDirection = 1;
             capsuleCollider = Rigidbody.GetComponent<CapsuleCollider2D>();
+            _handCollider   = handCollider;
         }
 
         #region Code Lucas
@@ -74,6 +78,11 @@ namespace StateMachines.CharacterExample
             float newY = y ?? currentVelocity.y;
 
             this.SetVelocity(newX, newY);
+        }
+
+        public void SetHandsCollision(bool enable)
+        {
+            _handCollider.SetActive(enable);
         }
 
         public void SetCrouch(bool isCrouch)

@@ -13,6 +13,7 @@ namespace StateMachines
         public float crouchSpeed;
         public float rollSpeed;
         public float runSpeed;
+        public float pushSpeed;
 
         [Header("Sensor Data")]
         public float distanseGround;

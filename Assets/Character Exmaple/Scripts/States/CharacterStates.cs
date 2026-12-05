@@ -11,5 +11,7 @@ namespace StateMachines
         CROUCH,
         ROLL,
         RUN,
+        PUSH_PULL_IDLE,
+        PUSH,
     }
 }

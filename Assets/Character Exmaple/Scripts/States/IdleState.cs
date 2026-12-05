@@ -1,3 +1,4 @@
+using StateMachines.Obstacles;
 using UnityEngine;
 
 namespace StateMachines.CharacterExample
@@ -42,6 +43,13 @@ namespace StateMachines.CharacterExample
             if (_owner.ActionReader.JumpAction)
             {
                 StateMachine.ChangeState(CharacterStates.JUMP.ToString());
+                return;
+            }
+
+            IPushable pushable = _owner.Sensor.GetPushable();
+            if (_owner.ActionReader.InteractAction && pushable != null)
+            {
+                StateMachine.ChangeState(CharacterStates.PUSH_PULL_IDLE.ToString());
                 return;
             }
         }

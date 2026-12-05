@@ -11,10 +11,11 @@ namespace StateMachines.CharacterExample
         [field: SerializeField] public Animator Animator { get; private set; }
         [field: SerializeField] public StateMachine StateMachine { get; private set; }
         [SerializeField] private bool showRayLine;
+        [SerializeField] private GameObject PushCollider;
 
         private void Awake()
         {
-            Movement = new CharacterMovement(characterProperties, GetComponent<Rigidbody2D>());
+            Movement = new CharacterMovement(characterProperties, GetComponent<Rigidbody2D>(), PushCollider);
             Sensor = new CharacterSensor(this);
             StateMachine = new StateMachine();
 
@@ -25,6 +26,8 @@ namespace StateMachines.CharacterExample
             StateMachine.AddState(CharacterStates.CROUCH.ToString(), new CrouchState(this));
             StateMachine.AddState(CharacterStates.ROLL.ToString(), new RollState(this));
             StateMachine.AddState(CharacterStates.RUN.ToString(), new RunState(this));
+            StateMachine.AddState(CharacterStates.PUSH_PULL_IDLE.ToString(), new PushPullIdleState(this));
+            StateMachine.AddState(CharacterStates.PUSH.ToString(), new PushState(this));
         }
 
         private void Start()

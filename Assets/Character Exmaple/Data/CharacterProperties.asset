@@ -20,5 +20,6 @@ MonoBehaviour:
   crouchSpeed: 1.5
   rollSpeed: 6
   runSpeed: 6
+  pushSpeed: 1
   distanseGround: 0.93
   pushPullRayLength: 0.7
