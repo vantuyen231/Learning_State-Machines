@@ -13,5 +13,6 @@ namespace StateMachines
         RUN,
         PUSH_PULL_IDLE,
         PUSH,
+        PULL,
     }
 }

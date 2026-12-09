@@ -29,7 +29,15 @@ namespace StateMachines.CharacterExample
                 return;
             }
 
-            if (_owner.ActionReader.MoveAction.x == -_owner.Movement.facingDirection)
+            if (_owner.ActionReader.MoveAction.x == -_owner.Movement.facingDirection
+                && _owner.Sensor.GetPullable() != null)
+            {
+                StateMachine.ChangeState(CharacterStates.PULL.ToString());
+                return;
+            }
+
+            if (_owner.ActionReader.MoveAction.x == -_owner.Movement.facingDirection
+                && _owner.Sensor.GetPullable() == null)
             {
                 StateMachine.ChangeState(CharacterStates.IDLE.ToString());
                 return;

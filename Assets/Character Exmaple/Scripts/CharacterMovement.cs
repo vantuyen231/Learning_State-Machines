@@ -56,28 +56,35 @@ namespace StateMachines.CharacterExample
             Velocity = Rigidbody.linearVelocity;
         }
 
-        public void SetVelocity(float x, float y)
+        public void SetVelocity(float x, float y, bool ignoreFlip = false)
         {
             if (x > 0)
             {
-                Rigidbody.transform.localScale = new Vector3(1, 1, 1);
-                facingDirection = 1;
+                if (!ignoreFlip)
+                {
+                    Rigidbody.transform.localScale = new Vector3(1, 1, 1);
+                    facingDirection = 1;
+                }
             }
             else if (x < 0)
             {
-                Rigidbody.transform.localScale = new Vector3(-1, 1, 1);
-                facingDirection = -1;
+                if (!ignoreFlip)
+                {
+                    Rigidbody.transform.localScale = new Vector3(-1, 1, 1);
+                    facingDirection = -1;
+                }
             }
             Rigidbody.linearVelocity = new Vector2(x, y);
         }
 
-        public void SetVelocity(float? x = null, float? y = null)
+        public void SetVelocity(float? x = null, float? y = null, bool? ignoreFlip = false)
         {
             Vector2 currentVelocity = Rigidbody.linearVelocity;
             float newX = x ?? currentVelocity.x;
             float newY = y ?? currentVelocity.y;
+            bool ignoreSpriteFlip = ignoreFlip ?? false;
 
-            this.SetVelocity(newX, newY);
+            this.SetVelocity(newX, newY, ignoreSpriteFlip);
         }
 
         public void SetHandsCollision(bool enable)

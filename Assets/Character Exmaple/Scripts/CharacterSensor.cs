@@ -2,6 +2,7 @@ using StateMachines.Obstacles;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Windows;
 
 namespace StateMachines.CharacterExample
 {
@@ -11,6 +12,7 @@ namespace StateMachines.CharacterExample
         [SerializeField] public bool HaveHeadObstacle;
         [SerializeField] public RaycastHit2D PushPullHit;
         [SerializeField] public bool HavePushPull;
+        [SerializeField] public IPullable Pullable;
     }
 
     [Serializable]
@@ -19,6 +21,7 @@ namespace StateMachines.CharacterExample
         [field: SerializeField] public CharacterController Ower { get; private set; }
         [field: SerializeField] public SensorData SensorData { get; private set; }
         [SerializeField] public CrouchSensor _crouchSensor;
+        [SerializeField] public PullSensor _pullSensor;
         [SerializeField] private float pushPullRayLength;
         [SerializeField] private LayerMask obstacles;
         public void OnUpdate()
@@ -38,15 +41,27 @@ namespace StateMachines.CharacterExample
             Ower = owner;
             SensorData = new SensorData();
             _crouchSensor = Ower.GetComponentInChildren<CrouchSensor>();
+            _pullSensor = Ower.GetComponentInChildren<PullSensor>();
             pushPullRayLength = Ower.characterProperties.pushPullRayLength;
             obstacles = Ower.characterProperties.whatIsGround;
 
             _crouchSensor.OnCrouchSensorChanged += UpdateCrouchSensor;
+            _pullSensor.OnPullSensorChanged += UpdatePullSensor;
         }
 
         private void UpdateCrouchSensor(List<GameObject> _obstacles)
         {
             SensorData.HaveHeadObstacle = _obstacles.Count == 0 ? false: true;
+        }
+
+        private void UpdatePullSensor(IPullable pullable)
+        {
+            SensorData.Pullable = pullable;
+        }
+
+        public IPullable GetPullable()
+        {
+            return SensorData.Pullable;
         }
 
         public IPushable GetPushable()
@@ -77,6 +92,12 @@ namespace StateMachines.CharacterExample
             }
             Gizmos.color = Color.yellow;
             Gizmos.DrawLine(Ower.transform.position, Ower.transform.position + new Vector3(Ower.Movement.facingDirection * pushPullRayLength, 0f, 0f));
+        }
+
+        public void OnDisable()
+        {
+            _crouchSensor.OnCrouchSensorChanged -= UpdateCrouchSensor;
+
         }
     }
 }

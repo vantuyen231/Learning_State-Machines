@@ -28,6 +28,7 @@ namespace StateMachines.CharacterExample
             StateMachine.AddState(CharacterStates.RUN.ToString(), new RunState(this));
             StateMachine.AddState(CharacterStates.PUSH_PULL_IDLE.ToString(), new PushPullIdleState(this));
             StateMachine.AddState(CharacterStates.PUSH.ToString(), new PushState(this));
+            StateMachine.AddState(CharacterStates.PULL.ToString(), new PullState(this));
         }
 
         private void Start()
@@ -59,6 +60,7 @@ namespace StateMachines.CharacterExample
         private void OnDisable()
         {
             ActionReader.OnDisable();
+            Sensor.OnDisable();
         }
 
         private void OnDrawGizmos()
