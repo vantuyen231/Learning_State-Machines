@@ -10,8 +10,6 @@ namespace StateMachines.Obstacles
         public event Action<IPullable> OnPullSensorChanged;
         public void OnTriggerEnter2D(Collider2D other)
         {
-            Debug.Log(other.gameObject.name);
-
             if (other.TryGetComponent<IPullable>(out IPullable pullable))
             {
                 _pullable = pullable;

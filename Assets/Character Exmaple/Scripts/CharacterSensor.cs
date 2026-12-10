@@ -10,9 +10,11 @@ namespace StateMachines.CharacterExample
     public class SensorData
     {
         [SerializeField] public bool HaveHeadObstacle;
+        [SerializeField] public bool HaveClimbable;
         [SerializeField] public RaycastHit2D PushPullHit;
         [SerializeField] public bool HavePushPull;
         [SerializeField] public IPullable Pullable;
+        [SerializeField] public IClimbable Climbable;
     }
 
     [Serializable]
@@ -22,8 +24,10 @@ namespace StateMachines.CharacterExample
         [field: SerializeField] public SensorData SensorData { get; private set; }
         [SerializeField] public CrouchSensor _crouchSensor;
         [SerializeField] public PullSensor _pullSensor;
+        [SerializeField] public ClimbSensor _climbSensor;
         [SerializeField] private float pushPullRayLength;
         [SerializeField] private LayerMask obstacles;
+
         public void OnUpdate()
         {
             SensorData.PushPullHit = Physics2D.Raycast(Ower.transform.position, Ower.Movement.facingDirection * Vector2.right, pushPullRayLength, obstacles);
@@ -42,11 +46,13 @@ namespace StateMachines.CharacterExample
             SensorData = new SensorData();
             _crouchSensor = Ower.GetComponentInChildren<CrouchSensor>();
             _pullSensor = Ower.GetComponentInChildren<PullSensor>();
+            _climbSensor = Ower.GetComponentInChildren<ClimbSensor>();
             pushPullRayLength = Ower.characterProperties.pushPullRayLength;
             obstacles = Ower.characterProperties.whatIsGround;
 
             _crouchSensor.OnCrouchSensorChanged += UpdateCrouchSensor;
             _pullSensor.OnPullSensorChanged += UpdatePullSensor;
+            _climbSensor.OnClimbableSensorChanged += UpdateClimbSensor;
         }
 
         private void UpdateCrouchSensor(List<GameObject> _obstacles)
@@ -57,6 +63,15 @@ namespace StateMachines.CharacterExample
         private void UpdatePullSensor(IPullable pullable)
         {
             SensorData.Pullable = pullable;
+        }
+
+        private void UpdateClimbSensor(IClimbable climbable)
+        {
+            SensorData.Climbable = climbable;
+            if (climbable != null)
+                SensorData.HaveClimbable = true;
+            else 
+                SensorData.HaveClimbable = false;
         }
 
         public IPullable GetPullable()
@@ -97,7 +112,8 @@ namespace StateMachines.CharacterExample
         public void OnDisable()
         {
             _crouchSensor.OnCrouchSensorChanged -= UpdateCrouchSensor;
-
+            _pullSensor.OnPullSensorChanged -= UpdatePullSensor;
+            _climbSensor.OnClimbableSensorChanged -= UpdateClimbSensor;
         }
     }
 }

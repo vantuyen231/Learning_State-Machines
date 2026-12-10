@@ -1,7 +1,6 @@
-using StateMachines.Obstacles;
 using UnityEngine;
 
-namespace StateMachines
+namespace StateMachines.Obstacles
 {
     public class PushableBox : MonoBehaviour, IPushable
     {
