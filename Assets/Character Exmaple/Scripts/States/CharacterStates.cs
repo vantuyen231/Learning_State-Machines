@@ -14,5 +14,6 @@ namespace StateMachines
         PUSH_PULL_IDLE,
         PUSH,
         PULL,
+        CLIMB,
     }
 }

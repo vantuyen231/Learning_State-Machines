@@ -46,6 +46,13 @@ namespace StateMachines.CharacterExample
                 return;
             }
 
+            if (_owner.Sensor.SensorData.Climbable != null
+                && _owner.ActionReader.MoveAction.y != 0)
+            {
+                StateMachine.ChangeState(CharacterStates.CLIMB.ToString());
+                return;
+            }
+
             IPushable pushable = _owner.Sensor.GetPushable();
             if (_owner.ActionReader.InteractAction && pushable != null)
             {

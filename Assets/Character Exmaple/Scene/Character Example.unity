@@ -3368,6 +3368,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2064918528}
+  - component: {fileID: 2064918531}
   - component: {fileID: 2064918530}
   - component: {fileID: 2064918529}
   m_Layer: 0
@@ -3473,6 +3474,18 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &2064918531
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2064918527}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b823a3e0418553b409fdf34fdbf3aeeb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StateMachines.CharacterExample.CharacterAnimationEvents
 --- !u!1 &2075463575
 GameObject:
   m_ObjectHideFlags: 0

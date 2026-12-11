@@ -9,6 +9,8 @@ namespace StateMachines.CharacterExample
         [field: SerializeField] public CharacterMovement Movement { get; private set; }
         [field: SerializeField] public CharacterSensor Sensor { get; private set; }
         [field: SerializeField] public Animator Animator { get; private set; }
+        [field: SerializeField] public CharacterAnimationEvents AnimationEvents { get; private set; }
+
         [field: SerializeField] public StateMachine StateMachine { get; private set; }
         [SerializeField] private bool showRayLine;
         [SerializeField] private GameObject PushCollider;
@@ -29,6 +31,7 @@ namespace StateMachines.CharacterExample
             StateMachine.AddState(CharacterStates.PUSH_PULL_IDLE.ToString(), new PushPullIdleState(this));
             StateMachine.AddState(CharacterStates.PUSH.ToString(), new PushState(this));
             StateMachine.AddState(CharacterStates.PULL.ToString(), new PullState(this));
+            StateMachine.AddState(CharacterStates.CLIMB.ToString(), new ClimbState(this));
         }
 
         private void Start()
