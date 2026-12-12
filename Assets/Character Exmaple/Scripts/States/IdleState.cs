@@ -34,6 +34,13 @@ namespace StateMachines.CharacterExample
                 return;
             }
 
+            if (_owner.Sensor.SensorData.Climbable != null
+                && _owner.ActionReader.MoveAction.y != 0)
+            {
+                StateMachine.ChangeState(CharacterStates.CLIMB.ToString());
+                return;
+            }
+
             if (_owner.ActionReader.MoveAction.y < 0)
             {
                 StateMachine.ChangeState(CharacterStates.CROUCH.ToString());
@@ -43,13 +50,6 @@ namespace StateMachines.CharacterExample
             if (_owner.ActionReader.JumpAction)
             {
                 StateMachine.ChangeState(CharacterStates.JUMP.ToString());
-                return;
-            }
-
-            if (_owner.Sensor.SensorData.Climbable != null
-                && _owner.ActionReader.MoveAction.y != 0)
-            {
-                StateMachine.ChangeState(CharacterStates.CLIMB.ToString());
                 return;
             }
 

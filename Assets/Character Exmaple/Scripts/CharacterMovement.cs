@@ -92,9 +92,9 @@ namespace StateMachines.CharacterExample
             _handCollider.SetActive(enable);
         }
 
-        public void SimulatedRb(bool simulated)
+        public void SimulatedRb(bool simulate)
         {
-            Rigidbody.simulated = simulated;
+            Rigidbody.simulated = simulate;
         }
 
         public void SetCrouch(bool isCrouch)

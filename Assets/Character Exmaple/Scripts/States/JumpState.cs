@@ -25,6 +25,9 @@ namespace StateMachines.CharacterExample
                 StateMachine.ChangeState(CharacterStates.FALL.ToString());
                 return;
             }
+
+            _owner.Movement.SetVelocity(x:
+                _owner.ActionReader.MoveAction.x * _owner.Movement.runSpeed);
         }
 
         public void Exit()
